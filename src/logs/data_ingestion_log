@@ -1,0 +1,3 @@
+2026-04-18 15:44:36,172 - data_ingestion - DEBUG - Data loaded from C:/Users/deepu/OneDrive/Desktop/Data Science, ML, DL & MLops Projects/Data Science Projects/ML Pipeline DVC and S3/Complete_ML_Pipeline/experiment/spam.csv
+2026-04-18 15:44:36,183 - data_ingestion - DEBUG - Data preprocessing completed
+2026-04-18 15:44:36,236 - data_ingestion - DEBUG - Train and Test data saved to ./data\raw
