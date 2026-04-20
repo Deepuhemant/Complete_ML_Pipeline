@@ -76,8 +76,8 @@ def save_data(df: pd.DataFrame, file_path: str) -> None:
 def main():
     try:
         max_features = 50
-        train_data = load_processed_data(r'./src/data/interim/train_processed.csv')
-        test_data = load_processed_data(r'./src/data/interim/test_processed.csv')
+        train_data = load_processed_data('./data/interim/train_processed.csv')
+        test_data = load_processed_data('./data/interim/test_processed.csv')
 
         train_df, test_df = apply_tfidf(train_data, test_data, max_features)
 

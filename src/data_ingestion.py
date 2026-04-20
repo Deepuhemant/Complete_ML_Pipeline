@@ -66,8 +66,8 @@ def save_data(train_data : pd.DataFrame, test_data : pd.DataFrame, data_path: st
 
 def main():
     try:
-        test_size = 0.2
-        data_path = "C:/Users/deepu/OneDrive/Desktop/Data Science, ML, DL & MLops Projects/Data Science Projects/ML Pipeline DVC and S3/Complete_ML_Pipeline/experiment/spam.csv"
+        test_size = 0.3
+        data_path = "experiment\spam.csv"
         data = load_data(file_path = data_path)
         final_data = preprocess_data(data)
         train_data, test_data = train_test_split(final_data, test_size=test_size, random_state=42)
