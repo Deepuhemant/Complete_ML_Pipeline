@@ -19,3 +19,9 @@
 2026-04-21 00:34:10,961 - data_ingestion - DEBUG - Data loaded from experiment\spam.csv
 2026-04-21 00:34:10,969 - data_ingestion - DEBUG - Data preprocessing completed
 2026-04-21 00:34:11,001 - data_ingestion - DEBUG - Train and Test data saved to ./data\raw
+2026-04-21 01:26:13,153 - data_ingestion - DEBUG - Data loaded from experiment\spam.csv
+2026-04-21 01:26:13,169 - data_ingestion - DEBUG - Data preprocessing completed
+2026-04-21 01:26:13,232 - data_ingestion - DEBUG - Train and Test data saved to ./data\raw
+2026-04-21 01:52:03,626 - data_ingestion - DEBUG - Data loaded from experiment\spam.csv
+2026-04-21 01:52:03,646 - data_ingestion - DEBUG - Data preprocessing completed
+2026-04-21 01:52:03,698 - data_ingestion - DEBUG - Train and Test data saved to ./data\raw

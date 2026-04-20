@@ -5,6 +5,8 @@ import pickle
 import json 
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score
 import logging
+import yaml 
+from dvclive import Live
 
 # Ensure the "logs" directory exists
 log_dir = "logs"
@@ -27,6 +29,23 @@ file_handler.setFormatter(formatter)
 
 logger.addHandler(console_handler)
 logger.addHandler(file_handler)
+
+def load_params(params_path: str) -> dict:
+    """Load parameters from a YAML file."""
+    try:
+        with open(params_path, 'r') as file:
+            params = yaml.safe_load(file)
+        logger.debug("parameters retrieved from %s", params_path)
+        return params
+    except FileNotFoundError :
+        logger.error('file not found: %s', params_path)
+        raise
+    except yaml.YAMLError as e:
+        logger.error('YAML error: %s', e)
+        raise
+    except Exception as e:
+        logger.error('Unexpected error occurred while loading parameters: %s', e)
+        raise
 
 def load_model(file_path: str):
     """Load the trained model from a pickle file."""
@@ -92,11 +111,19 @@ def save_metrics(metrics_dict: dict, file_path: str):
 
 def main():
     try:
+        params = load_params(params_path="params.yaml")
         clf = load_model('models/model.pkl')
         test_data = load_data('./data/processed/test_tfidf.csv')
         X_test = test_data.iloc[:, :-1].values
         y_test = test_data.iloc[:,-1].values
         metrics_dict = evaluate_model(clf, X_test, y_test)
+
+        with Live(save_dvc_exp=True) as live:
+            live.log_metric('accuracy', accuracy_score(y_test, clf.predict(X_test)))
+            live.log_metric('precision', precision_score(y_test, clf.predict(X_test)))
+            live.log_metric('recall', recall_score(y_test, clf.predict(X_test)))
+            live.log_metric('auc', roc_auc_score(y_test, clf.predict_proba(X_test)[:,1]))
+            live.log_params(params)
         save_metrics(metrics_dict, 'reports/evaluation_metrics.json')
     except Exception as e:
         logger.error('Failed to complete the model evaluation process: %s', e)
