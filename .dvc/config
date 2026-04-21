@@ -1,2 +1,4 @@
-[cache]
-    dir = C:\dvc-cache
+[core]
+    remote = dvcstore
+['remote "dvcstore"']
+    url = s3://spamemailclassifier
